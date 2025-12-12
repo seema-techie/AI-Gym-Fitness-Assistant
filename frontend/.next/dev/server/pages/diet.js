@@ -1,0 +1,11 @@
+var R=require("../chunks/ssr/[turbopack]_runtime.js")("server/pages/diet.js")
+R.c("server/chunks/ssr/9e883_next_0e8e1613._.js")
+R.c("server/chunks/ssr/9e883_react-icons_fa_index_mjs_1db3577b._.js")
+R.c("server/chunks/ssr/9e883_react-icons_lib_693f9555._.js")
+R.c("server/chunks/ssr/9e883_@swc_helpers_cjs__interop_require_wildcard_cjs_7907dfba._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__e3b9313a._.js")
+R.c("server/chunks/ssr/9e883_2f8c5f27._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__e6a4d965._.js")
+R.c("server/chunks/ssr/9e883_next_6d50d50f._.js")
+R.m("[project]/frontend/node_modules/next/dist/esm/build/templates/pages.js { INNER_PAGE => \"[project]/frontend/pages/diet.js [ssr] (ecmascript)\", INNER_DOCUMENT => \"[project]/frontend/node_modules/next/document.js [ssr] (ecmascript)\", INNER_APP => \"[project]/frontend/node_modules/next/app.js [ssr] (ecmascript)\" } [ssr] (ecmascript)")
+module.exports=R.m("[project]/frontend/node_modules/next/dist/esm/build/templates/pages.js { INNER_PAGE => \"[project]/frontend/pages/diet.js [ssr] (ecmascript)\", INNER_DOCUMENT => \"[project]/frontend/node_modules/next/document.js [ssr] (ecmascript)\", INNER_APP => \"[project]/frontend/node_modules/next/app.js [ssr] (ecmascript)\" } [ssr] (ecmascript)").exports
