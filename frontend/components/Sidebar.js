@@ -1,32 +1,76 @@
 import Link from "next/link";
-import { FaChartBar, FaDumbbell, FaLeaf, FaRobot } from "react-icons/fa";
+import {
+  FaChartLine,
+  FaDumbbell,
+  FaUtensils,
+  FaRobot,
+  FaTrophy,
+  FaBolt,
+  FaTimes,
+} from "react-icons/fa";
 
-export default function Sidebar({ active="/"}){
-  const items = [
-    {label:"Dashboard", href:"/", icon:<FaChartBar />},
-    {label:"Workouts", href:"/workouts", icon:<FaDumbbell />},
-    {label:"Diet Plans", href:"/diet", icon:<FaLeaf />},
-    {label:"AI Chatbot", href:"/chatbot", icon:<FaRobot />},
-  ];
+export const NAV_ITEMS = [
+  { label: "Dashboard", href: "/", icon: <FaChartLine /> },
+  { label: "Workout Planner", href: "/workout", icon: <FaDumbbell /> },
+  { label: "Diet & Macros", href: "/diet", icon: <FaUtensils /> },
+  { label: "AI Coach & Form", href: "/chatbot", icon: <FaRobot /> },
+  { label: "Progress Tracker", href: "/progress", icon: <FaTrophy /> },
+];
 
+export default function Sidebar({ active = "/", isOpen = false, onClose = () => {} }) {
   return (
-    <aside className="sidebar">
-      <div className="brand">🏋️ <span>AI Gym</span></div>
-
-      <nav style={{display:"flex",flexDirection:"column",gap:6}}>
-        {items.map(it => (
-          <Link key={it.href} href={it.href} legacyBehavior>
-            <a className={`nav-item ${active===it.href ? "active" : ""}`}>
-              <span style={{width:20}}>{it.icon}</span>
-              <span>{it.label}</span>
-            </a>
+    <>
+      {isOpen && <div className="drawer-backdrop" onClick={onClose} />}
+      <aside className={`sidebar ${isOpen ? "open" : ""}`}>
+        <div className="sidebar-top">
+          <Link href="/" className="brand" onClick={onClose}>
+            <span className="brand-icon">
+              <FaBolt />
+            </span>
+            <div>
+              <div className="brand-title">APEX AI</div>
+              <div className="brand-sub">Fitness Studio</div>
+            </div>
           </Link>
-        ))}
-      </nav>
+          <button
+            type="button"
+            className="icon-btn mobile-only"
+            onClick={onClose}
+            aria-label="Close navigation"
+          >
+            <FaTimes />
+          </button>
+        </div>
 
-      <div style={{marginTop:"auto",color:"#cbd5e1",fontSize:13}}>
-        Pro Dashboard
-      </div>
-    </aside>
+        <nav className="sidebar-nav">
+          {NAV_ITEMS.map((it) => {
+            const isActive = active === it.href;
+            return (
+              <Link
+                key={it.href}
+                href={it.href}
+                onClick={onClose}
+                className={`nav-item ${isActive ? "active" : ""}`}
+              >
+                <span className="nav-icon">{it.icon}</span>
+                <span>{it.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="sidebar-footer">
+          <div className="promo-card">
+            <div className="promo-title">Smart Form & Splits</div>
+            <p className="promo-text">
+              Generate custom splits, calculate macros, and track PR streaks in real time.
+            </p>
+            <Link href="/workout" className="btn btn-primary btn-sm" onClick={onClose}>
+              New Workout Split
+            </Link>
+          </div>
+        </div>
+      </aside>
+    </>
   );
 }

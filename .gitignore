@@ -1,14 +1,24 @@
 # ---- PYTHON ----
 venv/
+backend/venv/
 __pycache__/
+backend/__pycache__/
 *.pyc
 *.pyo
 *.pyd
+*.db
 *.sqlite3
-.env
-.env.local
+backend/fitness.db
 
-# FastAPI build
+# Environment files
+.env
+*.env
+.env.*
+!.env.example
+!frontend/.env.example
+
+# FastAPI / Python caches
+.pytest_cache/
 backend/.pytest_cache/
 backend/.mypy_cache/
 backend/.ruff_cache/
@@ -16,6 +26,8 @@ backend/.ruff_cache/
 # ---- NODE / FRONTEND ----
 node_modules/
 frontend/node_modules/
+.next/
+frontend/.next/
 dist/
 build/
 
